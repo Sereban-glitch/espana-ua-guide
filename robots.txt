@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sereban-glitch.github.io/espana-ua-guide/sitemap.xml
