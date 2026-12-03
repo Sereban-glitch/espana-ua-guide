@@ -57,7 +57,7 @@ window.TEMPLATES_DATA = [
       es: "Portales oficiales"
     },
     title: {
-      ua: "Список перевірених безкоштовних госпорталів Іспанії",
+      ua: "Список перевірених безкоштовних держпорталів Іспанії",
       ru: "Список проверенных бесплатных госпорталов Испании",
       es: "Directorio de portales oficiales gratuitos de España"
     },

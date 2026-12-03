@@ -635,7 +635,7 @@
       for (var l = 0; l < guide.officialLinks.length; l++) {
         bodyHtml +=
           '<a class="official-link" href="' + escapeHtml(guide.officialLinks[l].url) + '" target="_blank" rel="noopener noreferrer">' +
-          escapeHtml(guide.officialLinks[l].label) + " ↗</a>";
+          escapeHtml(trObj(guide.officialLinks[l].label)) + " ↗</a>";
       }
       bodyHtml += "</div>";
     }

@@ -39,8 +39,8 @@ window.GUIDES_DATA = [
       ]
     },
     officialLinks: [
-      { label: "BOE-A-2026-3712 (Orden INT/96/2026)", url: "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-3712" },
-      { label: "Портал Ucrania Urgente (Ministerio)", url: "https://ucraniaurgente.inclusion.gob.es/proteccion-temporal1" }
+      { label: { ua: "BOE-A-2026-3712 (Orden INT/96/2026)", ru: "BOE-A-2026-3712 (Orden INT/96/2026)", es: "BOE-A-2026-3712 (Orden INT/96/2026)" }, url: "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-3712" },
+      { label: { ua: "Портал Ucrania Urgente (Міністерство)", ru: "Портал Ucrania Urgente (Министерство)", es: "Portal Ucrania Urgente (Ministerio)" }, url: "https://ucraniaurgente.inclusion.gob.es/proteccion-temporal1" }
     ],
     tgTopic: {
       ua: "Гайд: Тимчасовий захист 2026–2028 і TIE",
@@ -88,8 +88,8 @@ window.GUIDES_DATA = [
       ]
     },
     officialLinks: [
-      { label: "Офіційний портал міграції Іспанії", url: "https://www.inclusion.gob.es/ucrania" },
-      { label: "Портал держпослуг (Sede Electrónica)", url: "https://sede.administracionespublicas.gob.es/icpplus/" }
+      { label: { ua: "Офіційний портал міграції Іспанії", ru: "Официальный портал миграции Испании", es: "Portal oficial de migraciones (España)" }, url: "https://www.inclusion.gob.es/ucrania" },
+      { label: { ua: "Портал держпослуг (Sede Electrónica)", ru: "Портал госуслуг (Sede Electrónica)", es: "Sede Electrónica (Cita Previa)" }, url: "https://sede.administracionespublicas.gob.es/icpplus/" }
     ],
     tgTopic: {
       ua: "Гайд: Перехід на ВНЖ за SEM 2/2026",
@@ -137,8 +137,8 @@ window.GUIDES_DATA = [
       ]
     },
     officialLinks: [
-      { label: "Sede Electrónica — Cita Previa (ICP Plus)", url: "https://sede.administracionespublicas.gob.es/icpplus/" },
-      { label: "Ucrania Urgente (інструкції)", url: "https://ucraniaurgente.inclusion.gob.es/proteccion-temporal1" }
+      { label: { ua: "Sede Electrónica — Cita Previa (ICP Plus)", ru: "Sede Electrónica — Cita Previa (ICP Plus)", es: "Sede Electrónica — Cita Previa (ICP Plus)" }, url: "https://sede.administracionespublicas.gob.es/icpplus/" },
+      { label: { ua: "Ucrania Urgente (інструкції)", ru: "Ucrania Urgente (инструкции)", es: "Ucrania Urgente (guías oficiales)" }, url: "https://ucraniaurgente.inclusion.gob.es/proteccion-temporal1" }
     ],
     tgTopic: {
       ua: "Гайд: Самостійний запис Cita Previa",
@@ -186,8 +186,8 @@ window.GUIDES_DATA = [
       ]
     },
     officialLinks: [
-      { label: "Онлайн-форма Tasa Modelo 790 (012)", url: "https://sede.policia.gob.es/Tasa790_012/" },
-      { label: "Портал Cita Previa", url: "https://sede.administracionespublicas.gob.es/icpplus/" }
+      { label: { ua: "Онлайн-форма Tasa Modelo 790 (012)", ru: "Онлайн-форма Tasa Modelo 790 (012)", es: "Formulario Tasa Modelo 790 (012)" }, url: "https://sede.policia.gob.es/Tasa790_012/" },
+      { label: { ua: "Портал Cita Previa", ru: "Портал Cita Previa", es: "Portal Cita Previa" }, url: "https://sede.administracionespublicas.gob.es/icpplus/" }
     ],
     tgTopic: {
       ua: "Гайд: Документи для NIE / TIE (EX-17)",
@@ -235,8 +235,8 @@ window.GUIDES_DATA = [
       ]
     },
     officialLinks: [
-      { label: "Портал JCCM — Tarjeta Sanitaria (Кастилія-Ла-Манча)", url: "https://www.jccm.es/tramites/1002411" },
-      { label: "SESCAM (Sanidad Castilla-La Mancha)", url: "https://sanidad.castillalamancha.es/" }
+      { label: { ua: "Портал JCCM — Tarjeta Sanitaria (Кастилія-Ла-Манча)", ru: "Портал JCCM — Tarjeta Sanitaria (Кастилия-Ла-Манча)", es: "Portal JCCM — Tarjeta Sanitaria (CLM)" }, url: "https://www.jccm.es/tramites/1002411" },
+      { label: { ua: "SESCAM (Sanidad Castilla-La Mancha)", ru: "SESCAM (здравоохранение Кастилии-Ла-Манчи)", es: "SESCAM (Sanidad Castilla-La Mancha)" }, url: "https://sanidad.castillalamancha.es/" }
     ],
     tgTopic: {
       ua: "Гайд: Прописка та медкарта TSI / SESCAM",
@@ -284,8 +284,8 @@ window.GUIDES_DATA = [
       ]
     },
     officialLinks: [
-      { label: "BOE-A-2026-3712 (для банку)", url: "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-3712" },
-      { label: "Офіційний реєстр присяжних перекладачів (MAEC)", url: "https://www.exteriores.gob.es/es/ServiciosAlCiudadano/Paginas/Traductores-Interpretes-Jurados.aspx" }
+      { label: { ua: "BOE-A-2026-3712 (для банку)", ru: "BOE-A-2026-3712 (для банка)", es: "BOE-A-2026-3712 (para bancos)" }, url: "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-3712" },
+      { label: { ua: "Офіційний реєстр присяжних перекладачів (MAEC)", ru: "Официальный реестр присяжных переводчиков (MAEC)", es: "Registro oficial de Traductores Jurados (MAEC)" }, url: "https://www.exteriores.gob.es/es/ServiciosAlCiudadano/Paginas/Traductores-Interpretes-Jurados.aspx" }
     ],
     tgTopic: {
       ua: "Гайд: Банк, NASS та Cl@ve / Certificado Digital",
