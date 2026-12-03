@@ -3,9 +3,12 @@
 
   var cfg = window.SITE_CONFIG || {};
   var guides = window.GUIDES_DATA || [];
+  var phrasesMap = window.GUIDE_PHRASES || {};
   var templates = window.TEMPLATES_DATA || [];
   var cases = window.CASES_DATA || [];
   var faqs = window.FAQ_DATA || [];
+
+  var guidesCount = guides.length || 9;
 
   var I18N = {
     ua: {
@@ -17,12 +20,12 @@
       navCases: "Маршрути",
       navFaq: "FAQ",
       navCta: "Безкоштовний розбір",
-      heroBadge: "Актуально 2026–2028 · Оновлено " + (cfg.updatedDate || "2026-12-02"),
+      heroBadge: "Актуально 2026–2028 · Оновлено " + (cfg.updatedDate || "2026-12-03"),
       heroTitle: "Документи та тимчасовий захист в Іспанії — зрозуміло і без паніки",
       heroLead: "Безкоштовний інформаційний довідник із перевіреними держпосиланнями, готовими шаблонами для банків та покроковими маршрутами для Сьюдад-Реаль і всієї Іспанії.",
       heroBtnGuides: "Відкрити гайди",
       heroBtnBrief: "Безкоштовний розбір у Telegram",
-      authorDesc: "Волонтерсько-інформаційний проєкт · Мови: UA / RU / ES · Онлайн по всій Іспанії",
+      authorDesc: "Волонтер-навігатор · Побутова мовна взаємодопомога UA / RU / ES · Онлайн по всій Іспанії",
       slotsText: "Цього місяця вільно: {left} з {total} безкоштовних розборів",
       routeTitle: "Перші 7 днів у Сьюдад-Реаль / Кастилії-Ла-Манчі",
       routeSub: "Короткий орієнтир, у якій послідовності оформлювати базові документи після приїзду.",
@@ -30,12 +33,18 @@
         { title: "Тимчасовий захист", desc: "Подача заяви, відбитки та отримання номера NIE." },
         { title: "Прописка (Padrón)", desc: "Реєстрація адреси в мерії (Ayuntamiento)." },
         { title: "Медкарта TSI (SESCAM)", desc: "Прикріплення до Centro de Salud та отримання коду CIP." },
-        { title: "Пластикова карта TIE", desc: "Заява EX-17, мито 790-012 та здача відбитків у поліції." },
+        { title: "Пластикова карта TIE", desc: "Заява EX-17, мито 790-012 (16,08 €) та відбитки у поліції." },
         { title: "NASS та Cl@ve", desc: "Номер соцстраху та цифрова підпись для держпорталів." }
       ],
-      guidesTitle: "Покрокові гайди (6 головних тем)",
-      guidesSub: "Натисніть на картку, щоб відкрити покрокову інструкцію, офіційні посилання або поділитися в чаті.",
+      guidesTitle: "Покрокові гайди (" + guidesCount + " головних тем)",
+      guidesSub: "Натисніть на картку, щоб відкрити покрокову інструкцію, фрази іспанською, офіційні посилання або поділитися в чаті.",
+      searchPlaceholder: "Пошук по гайдах і шаблонах: TIE, DGT, SESCAM, банк, EX-11...",
+      searchClear: "Скинути",
+      searchEmpty: "За запитом «{q}» нічого не знайдено. Спробуйте інше слово або скиньте пошук.",
+      verifiedLabel: "Перевірено:",
       openGuideBtn: "Відкрити гайд",
+      phrasesTitle: "Корисні фрази іспанською (покажіть або скопіюйте у віконці):",
+      phraseCopyBtn: "Копіювати",
       templatesTitle: "Безкоштовні шаблони та шпаргалки",
       templatesSub: "Готові тексти та списки перевірених держпорталів — копіюйте або показуйте з екрана телефона.",
       copyBtn: "Скопіювати текст",
@@ -43,10 +52,11 @@
       casesTitle: "Типові ситуації та готові маршрути",
       casesSub: "Реальні часті сценарії по Іспанії та Сьюдад-Реаль із посиланнями на потрібні дії.",
       filterAll: "Усі",
-      filterTie: "TIE та захист",
+      filterTie: "TIE, права та захист",
       filterVnj: "ВНЖ (SEM 2/2026)",
       filterCr: "Сьюдад-Реаль / CLM",
       badgeScenario: "Маршрут",
+      badgeCommunity: "Кейс спільноти",
       badgeReal: "Реальний кейс",
       labelSituation: "Ситуація:",
       labelSolution: "Що робити:",
@@ -60,14 +70,14 @@
         "Первинна подача на тимчасовий захист у поліції або центрах CREADE — 0 €.",
         "Запис Cita Previa на офіційному порталі Sede Electrónica — 0 €.",
         "Прописка (Empadronamiento) у мерії та прикріплення до медкарти TSI / SESCAM / SIP — 0 €.",
-        "Оплачується лише офіційне держмито за пластик TIE (Modelo 790 код 012, ~16–19 €)."
+        "Оплачується лише офіційне держмито за пластик TIE (Modelo 790-012: 16,08 € перша, 19,30 € поновлення, 21,87 € Larga Duración)."
       ],
       rulesRightTitle: "Як працює цей проєкт",
       rulesRight: [
-        "Це некоммерційна база знань: на сайті немає платних тарифів, реклами чи прихованих комісій.",
-        "У вільний час Наталія безкоштовно розбирає до 3 складних запитів на місяць у Telegram.",
-        "Ми не продаємо черги Cita Previa і не використовуємо ботів. Особиста явка до держорганів обов'язкова.",
-        "Інформація є довідковою і не замінює колегіального адвоката або gestor administrativo у складних справах."
+        "Це некоммерційна база знань: 0 € за користування, без платних тарифів та подяк «на каву».",
+        "Побутова мовна взаємодопомога (UA / RU / ES) у вільний час (до 3 розборів на місяць). Не присяжний перекладач (No soy traductora jurada MAEC).",
+        "Ми не продаємо черги Cita Previa і не використовуємо ботів. Особиста явка та підпис заявника обов'язкові.",
+        "Інформація є довідковою і не замінює колегіального адвоката чи gestor administrativo у складних справах."
       ],
       briefTitle: "Безкоштовний розбір ситуації в Telegram",
       briefSub: "Оберіть 3 пункти — сайт сам сформує зрозуміле повідомлення для Наталії у Telegram без форм і збору даних на сервері.",
@@ -85,14 +95,20 @@
         {
           key: "topic",
           label: "3. Головне питання?",
-          options: ["Захист / TIE / Cita Previa", "Перехід на ВНЖ", "Прописка / Медкарта SESCAM", "Банк / NASS / Cl@ve / Інше"]
+          options: [
+            "Захист / TIE / Cita Previa",
+            "Перехід на ВНЖ / EX-11",
+            "Прописка / Медкарта SESCAM",
+            "Мовна допомога / розбір листа (UA/RU/ES)",
+            "Права DGT / Банк / Cl@ve / Інше"
+          ]
         }
       ],
       briefGreeting: "Добрий день, Наталіє! Знайшов(ла) ваш довідник по Іспанії.\n• Регіон: {region}\n• Статус: {status}\n• Тема: {topic}\nПідкажіть, будь ласка, як краще діяти?",
       privacyWarn: "Важливо: будь ласка, не надсилайте фото чи скани паспортів, TIE та медичних документів у першому повідомленні.",
       briefSendBtn: "Написати Наталії в Telegram",
       faqTitle: "Часті запитання (FAQ)",
-      faqSub: "Короткі відповіді про правила 2026–2028 років, TIE, SESCAM / SIP та безпеку даних.",
+      faqSub: "Короткі відповіді про правила 2026–2028 років, дві дати TIE, EX-31/EX-32, SESCAM та безпеку даних.",
       footerGeo: "Сьюдад-Реаль (Кастилія-Ла-Манча) — інформаційний проєкт для всієї Іспанії",
       footerCookies: "Цей сайт не використовує рекламні чи аналітичні cookies.",
       footerPrivacy: "Політика конфіденційності та дисклеймер",
@@ -114,12 +130,12 @@
       navCases: "Маршруты",
       navFaq: "FAQ",
       navCta: "Бесплатный разбор",
-      heroBadge: "Актуально 2026–2028 · Обновлено " + (cfg.updatedDate || "2026-12-02"),
+      heroBadge: "Актуально 2026–2028 · Обновлено " + (cfg.updatedDate || "2026-12-03"),
       heroTitle: "Документы и временная защита в Испании — понятно и без паники",
       heroLead: "Бесплатный информационный справочник с проверенными госсылками, готовыми шаблонами для банков и пошаговыми маршрутами для Сьюдад-Реаль и всей Испании.",
       heroBtnGuides: "Открыть гайды",
       heroBtnBrief: "Бесплатный разбор в Telegram",
-      authorDesc: "Волонтёрско-информационный проект · Языки: UA / RU / ES · Онлайн по всей Испании",
+      authorDesc: "Волонтёр-навигатор · Бытовая языковая взаимопомощь UA / RU / ES · Онлайн по всей Испании",
       slotsText: "В этом месяце свободно: {left} из {total} бесплатных разборов",
       routeTitle: "Первые 7 дней в Сьюдад-Реаль / Кастилии-Ла-Манче",
       routeSub: "Короткий ориентир, в каком порядке оформлять базовые документы после приезда.",
@@ -127,12 +143,18 @@
         { title: "Временная защита", desc: "Подача заявления, отпечатки и получение номера NIE." },
         { title: "Прописка (Padrón)", desc: "Регистрация адреса в мэрии (Ayuntamiento)." },
         { title: "Медкарта TSI (SESCAM)", desc: "Прикрепление к Centro de Salud и получение кода CIP." },
-        { title: "Пластиковая карта TIE", desc: "Анкета EX-17, пошлина 790-012 и отпечатки в полиции." },
+        { title: "Пластиковая карта TIE", desc: "Анкета EX-17, пошлина 790-012 (16,08 €) и отпечатки в полиции." },
         { title: "NASS и Cl@ve", desc: "Номер соцстраха и электронная подпись для госпорталов." }
       ],
-      guidesTitle: "Пошаговые гайды (6 главных тем)",
-      guidesSub: "Нажмите на карточку, чтобы открыть пошаговую инструкцию, официальные ссылки или поделиться в чате.",
+      guidesTitle: "Пошаговые гайды (" + guidesCount + " главных тем)",
+      guidesSub: "Нажмите на карточку, чтобы открыть пошаговую инструкцию, фразы на испанском, официальные ссылки или поделиться в чате.",
+      searchPlaceholder: "Поиск по гайдам и шаблонам: TIE, DGT, SESCAM, банк, EX-11...",
+      searchClear: "Сбросить",
+      searchEmpty: "По запросу «{q}» ничего не найдено. Попробуйте другое слово или сбросьте поиск.",
+      verifiedLabel: "Проверено:",
       openGuideBtn: "Открыть гайд",
+      phrasesTitle: "Полезные фразы на испанском (покажите или скопируйте в окошке):",
+      phraseCopyBtn: "Копировать",
       templatesTitle: "Бесплатные шаблоны и шпаргалки",
       templatesSub: "Готовые тексты и списки проверенных госпорталов — копируйте или показывайте с экрана телефона.",
       copyBtn: "Скопировать текст",
@@ -140,10 +162,11 @@
       casesTitle: "Типовые ситуации и готовые маршруты",
       casesSub: "Реальные частые сценарии по Испании и Сьюдад-Реаль со ссылками на нужные действия.",
       filterAll: "Все",
-      filterTie: "TIE и защита",
+      filterTie: "TIE, права и защита",
       filterVnj: "ВНЖ (SEM 2/2026)",
       filterCr: "Сьюдад-Реаль / CLM",
       badgeScenario: "Маршрут",
+      badgeCommunity: "Кейс сообщества",
       badgeReal: "Реальный кейс",
       labelSituation: "Ситуация:",
       labelSolution: "Что делать:",
@@ -157,13 +180,13 @@
         "Первичная подача на временную защиту в полиции или центрах CREADE — 0 €.",
         "Запись Cita Previa на официальном портале Sede Electrónica — 0 €.",
         "Прописка (Empadronamiento) в мэрии и оформление медкарт TSI / SESCAM / SIP — 0 €.",
-        "Оплачивается только официальная госпошлина за пластик TIE (Modelo 790 код 012, ~16–19 €)."
+        "Оплачивается только официальная госпошлина за пластик TIE (Modelo 790-012: 16,08 € первая, 19,30 € продление, 21,87 € Larga Duración)."
       ],
       rulesRightTitle: "Как работает этот проект",
       rulesRight: [
-        "Это некоммерческая база знаний: на сайте нет платных тарифов, рекламы и скрытых комиссий.",
-        "В свободное время Наталья бесплатно разбирает до 3 сложных запросов в месяц в Telegram.",
-        "Мы не продаём очереди Cita Previa и не используем ботов. Личная явка в госорганы обязательна.",
+        "Это некоммерческая база знаний: 0 € за пользование, без платных тарифов и благодарностей «на кофе».",
+        "Бытовая языковая взаимопомощь (UA / RU / ES) в свободное время (до 3 разборов в месяц). Не присяжный переводчик (No soy traductora jurada MAEC).",
+        "Мы не продаём очереди Cita Previa и не используем ботов. Личная явка и подпись заявителя обязательны.",
         "Информация носит справочный характер и не заменяет коллегиального адвоката или gestor administrativo в сложных делах."
       ],
       briefTitle: "Бесплатный разбор ситуации в Telegram",
@@ -182,14 +205,20 @@
         {
           key: "topic",
           label: "3. Главный вопрос?",
-          options: ["Защита / TIE / Cita Previa", "Переход на ВНЖ", "Прописка / Медкарта SESCAM", "Банк / NASS / Cl@ve / Другое"]
+          options: [
+            "Защита / TIE / Cita Previa",
+            "Переход на ВНЖ / EX-11",
+            "Прописка / Медкарта SESCAM",
+            "Языковая помощь / разбор письма (UA/RU/ES)",
+            "Права DGT / Банк / Cl@ve / Другое"
+          ]
         }
       ],
       briefGreeting: "Здравствуйте, Наталья! Нашёл(ла) ваш справочник по Испании.\n• Регион: {region}\n• Статус: {status}\n• Тема: {topic}\nПодскажите, пожалуйста, как лучше действовать?",
       privacyWarn: "Важно: пожалуйста, не отправляйте фото или сканы паспортов, карт TIE и медицинских документов в первом сообщении.",
       briefSendBtn: "Написать Наталье в Telegram",
       faqTitle: "Частые вопросы (FAQ)",
-      faqSub: "Короткие ответы о правилах 2026–2028 годов, TIE, SESCAM / SIP и безопасности данных.",
+      faqSub: "Короткие ответы о правилах 2026–2028 годов, двух датах TIE, EX-31/EX-32, SESCAM и безопасности данных.",
       footerGeo: "Сьюдад-Реаль (Кастилия-Ла-Манча) — информационный проект для всей Испании",
       footerCookies: "Этот сайт не использует рекламные или аналитические cookies.",
       footerPrivacy: "Политика конфиденциальности и дисклеймер",
@@ -211,12 +240,12 @@
       navCases: "Rutas",
       navFaq: "FAQ",
       navCta: "Consulta gratuita",
-      heroBadge: "Actualizado 2026–2028 · " + (cfg.updatedDate || "2026-12-02"),
+      heroBadge: "Actualizado 2026–2028 · Revisado " + (cfg.updatedDate || "2026-12-03"),
       heroTitle: "Trámites y protección temporal en España — claro y sin complicaciones",
       heroLead: "Portal informativo gratuito con enlaces oficiales verificados, plantillas listas para bancos y rutas paso a paso en Ciudad Real y toda España.",
       heroBtnGuides: "Ver guías",
       heroBtnBrief: "Consulta gratuita en Telegram",
-      authorDesc: "Proyecto informativo y voluntario · Idiomas: UA / RU / ES · Online en toda España",
+      authorDesc: "Voluntaria guía · Apoyo lingüístico cotidiano UA / RU / ES · Online en toda España",
       slotsText: "Disponibles este mes: {left} de {total} orientaciones gratuitas",
       routeTitle: "Primeros 7 días en Ciudad Real / Castilla-La Mancha",
       routeSub: "Orden recomendado para gestionar los documentos básicos tras la llegada.",
@@ -224,12 +253,18 @@
         { title: "Protección Temporal", desc: "Solicitud inicial, huellas y asignación de NIE." },
         { title: "Empadronamiento", desc: "Registro de domicilio en el Ayuntamiento." },
         { title: "Tarjeta Sanitaria (SESCAM)", desc: "Alta en el Centro de Salud y asignación de código CIP." },
-        { title: "Tarjeta TIE", desc: "Formulario EX-17, tasa 790-012 y toma de huellas." },
+        { title: "Tarjeta TIE", desc: "Formulario EX-17, tasa 790-012 (16,08 €) y huellas." },
         { title: "NASS y Cl@ve", desc: "Número de Seguridad Social y firma digital." }
       ],
-      guidesTitle: "Guías paso a paso (6 temas clave)",
-      guidesSub: "Pulsa en cualquier tarjeta para abrir los pasos, enlaces oficiales o compartir en chats.",
+      guidesTitle: "Guías paso a paso (" + guidesCount + " temas clave)",
+      guidesSub: "Pulsa en cualquier tarjeta para abrir los pasos, frases útiles en español, enlaces oficiales o compartir en chats.",
+      searchPlaceholder: "Buscar en guías y plantillas: TIE, DGT, SESCAM, banco, EX-11...",
+      searchClear: "Limpiar",
+      searchEmpty: "No hay resultados para «{q}». Prueba otra palabra o limpia la búsqueda.",
+      verifiedLabel: "Revisado:",
       openGuideBtn: "Abrir guía",
+      phrasesTitle: "Frases útiles en español (para mostrar o copiar en ventanilla):",
+      phraseCopyBtn: "Copiar",
       templatesTitle: "Plantillas gratuitas y enlaces útiles",
       templatesSub: "Textos listos en español y directorio oficial para copiar o mostrar desde el móvil.",
       copyBtn: "Copiar texto",
@@ -237,10 +272,11 @@
       casesTitle: "Situaciones frecuentes y rutas paso a paso",
       casesSub: "Escenarios reales habituales en Ciudad Real y toda España con los pasos recomendados.",
       filterAll: "Todos",
-      filterTie: "TIE y protección",
+      filterTie: "TIE, carné y protección",
       filterVnj: "Residencia (SEM 2/2026)",
       filterCr: "Ciudad Real / CLM",
       badgeScenario: "Ruta",
+      badgeCommunity: "Caso comunitario",
       badgeReal: "Caso real",
       labelSituation: "Situación:",
       labelSolution: "Qué hacer:",
@@ -254,13 +290,13 @@
         "La solicitud inicial de protección temporal en Comisaría o CREADE es gratuita (0 €).",
         "La Cita Previa en la Sede Electrónica oficial es gratuita (0 €).",
         "El empadronamiento en el Ayuntamiento y la tarjeta sanitaria TSI / SESCAM / SIP son gratuitos (0 €).",
-        "Solo se abona la tasa oficial por el plástico TIE (Modelo 790 código 012, ~16–19 €)."
+        "Solo se abona la tasa oficial por el plástico TIE (Modelo 790-012: 16,08 € inicial, 19,30 € renovación, 21,87 € Larga Duración)."
       ],
       rulesRightTitle: "Cómo funciona este portal",
       rulesRight: [
-        "Base de conocimiento no comercial: sin tarifas, publicidad ni comisiones ocultas.",
-        "En su tiempo libre, Nataliia orienta gratis hasta 3 consultas al mes por Telegram.",
-        "No vendemos citas ni usamos bots. La comparecencia personal ante la policía es obligatoria.",
+        "Base de conocimiento no comercial: 0 €, sin tarifas, publicidad ni gratificaciones económicas.",
+        "Apoyo lingüístico cotidiano y voluntario (UA / RU / ES, hasta 3 consultas al mes). No soy traductora-intérprete jurada (MAEC).",
+        "No vendemos citas ni usamos bots. La comparecencia y firma personal del interesado son obligatorias.",
         "Contenido meramente informativo: no sustituye a un abogado ni a un gestor administrativo colegiado."
       ],
       briefTitle: "Orientación gratuita por Telegram",
@@ -279,14 +315,20 @@
         {
           key: "topic",
           label: "3. ¿Tema principal?",
-          options: ["Protección / TIE / Cita Previa", "Cambio a residencia", "Padrón / Tarjeta SESCAM", "Banco / NASS / Cl@ve / Otro"]
+          options: [
+            "Protección / TIE / Cita Previa",
+            "Cambio a residencia / EX-11",
+            "Padrón / Tarjeta SESCAM",
+            "Apoyo lingüístico / entender carta (UA/RU/ES)",
+            "Carné DGT / Banco / Cl@ve / Otro"
+          ]
         }
       ],
       briefGreeting: "¡Hola, Nataliia! He visto tu guía informativa.\n• Zona: {region}\n• Estatus: {status}\n• Tema: {topic}\n¿Me podrías orientar sobre los siguientes pasos?",
       privacyWarn: "Importante: no envíes fotos ni escaneos de pasaporte, TIE o informes médicos en el primer mensaje.",
       briefSendBtn: "Escribir a Nataliia en Telegram",
       faqTitle: "Preguntas frecuentes (FAQ)",
-      faqSub: "Respuestas claras sobre la normativa 2026–2028, TIE, SESCAM / SIP y privacidad.",
+      faqSub: "Respuestas claras sobre la normativa 2026–2028, dos fechas TIE, EX-31/EX-32, SESCAM y privacidad.",
       footerGeo: "Ciudad Real (Castilla-La Mancha) — proyecto informativo para toda España",
       footerCookies: "Este sitio web no utiliza cookies analíticas ni publicitarias.",
       footerPrivacy: "Política de privacidad y aviso informativo",
@@ -303,6 +345,7 @@
 
   var currentLang = resolveInitialLang();
   var currentFilter = "all";
+  var currentQuery = "";
   var briefSelection = { region: 0, status: 0, topic: 0 };
 
   function resolveInitialLang() {
@@ -383,6 +426,12 @@
     return base + "?text=" + encodeURIComponent(text);
   }
 
+  function matchesSearch(haystackParts) {
+    if (!currentQuery) return true;
+    var q = currentQuery.toLowerCase();
+    return haystackParts.join(" ").toLowerCase().indexOf(q) !== -1;
+  }
+
   function updateStaticTexts() {
     document.documentElement.lang = t("htmlLang");
     document.title = t("docTitle");
@@ -415,6 +464,11 @@
     document.getElementById("footer-geo").textContent = t("footerGeo");
     document.getElementById("footer-cookies").textContent = t("footerCookies");
 
+    var searchInput = document.getElementById("search-input");
+    if (searchInput) searchInput.setAttribute("placeholder", t("searchPlaceholder"));
+    var clearBtn = document.getElementById("search-clear");
+    if (clearBtn) clearBtn.style.display = currentQuery ? "inline-flex" : "none";
+
     var nodes = document.querySelectorAll("[data-i18n]");
     for (var i = 0; i < nodes.length; i++) {
       var k = nodes[i].getAttribute("data-i18n");
@@ -443,12 +497,27 @@
 
   function renderGuides() {
     var html = "";
+    var matched = 0;
     for (var i = 0; i < guides.length; i++) {
       var g = guides[i];
+      var gPhrases = phrasesMap[g.id] || [];
+      var phraseTexts = [];
+      for (var p = 0; p < gPhrases.length; p++) {
+        phraseTexts.push(gPhrases[p].es, gPhrases[p].ua, gPhrases[p].ru);
+      }
+      var hay = [trObj(g.badge), trObj(g.title), trObj(g.summary)]
+        .concat(trObj(g.steps) || [])
+        .concat(phraseTexts);
+      if (!matchesSearch(hay)) continue;
+
+      matched++;
       html +=
         '<article class="card">' +
         '  <div>' +
-        '    <span class="card-badge">' + escapeHtml(trObj(g.badge)) + '</span>' +
+        '    <div class="card-meta-row">' +
+        '      <span class="card-badge">' + escapeHtml(trObj(g.badge)) + '</span>' +
+        (g.updatedDate ? '<span class="verified-date">' + escapeHtml(t("verifiedLabel")) + ' ' + escapeHtml(g.updatedDate) + '</span>' : '') +
+        '    </div>' +
         '    <h3>' + escapeHtml(trObj(g.title)) + '</h3>' +
         '    <p>' + escapeHtml(trObj(g.summary)) + '</p>' +
         '  </div>' +
@@ -457,13 +526,25 @@
         '  </div>' +
         '</article>';
     }
+
+    if (matched === 0) {
+      html =
+        '<div class="search-empty" style="grid-column: 1 / -1;">' +
+        '  <span>' + escapeHtml(t("searchEmpty").replace("{q}", currentQuery)) + '</span>' +
+        '  <button type="button" class="btn btn-primary btn-sm" data-reset-search="1">' + escapeHtml(t("searchClear")) + '</button>' +
+        '</div>';
+    }
     document.getElementById("guides-grid").innerHTML = html;
   }
 
   function renderTemplates() {
     var html = "";
+    var matched = 0;
     for (var i = 0; i < templates.length; i++) {
       var tpl = templates[i];
+      var hay = [trObj(tpl.badge), trObj(tpl.title), trObj(tpl.description), tpl.copyText || ""];
+      if (!matchesSearch(hay)) continue;
+      matched++;
       html +=
         '<article class="template-card">' +
         '  <div>' +
@@ -476,6 +557,13 @@
         '    <button type="button" class="btn btn-secondary btn-sm" data-open-template="' + escapeHtml(tpl.id) + '">' + escapeHtml(t("openTemplateBtn")) + '</button>' +
         '  </div>' +
         '</article>';
+    }
+    if (matched === 0 && currentQuery) {
+      html =
+        '<div class="search-empty" style="grid-column: 1 / -1;">' +
+        '  <span>' + escapeHtml(t("searchEmpty").replace("{q}", currentQuery)) + '</span>' +
+        '  <button type="button" class="btn btn-secondary btn-sm" data-reset-search="1">' + escapeHtml(t("searchClear")) + '</button>' +
+        '</div>';
     }
     document.getElementById("templates-grid").innerHTML = html;
   }
@@ -500,12 +588,13 @@
     for (var i = 0; i < cases.length; i++) {
       var c = cases[i];
       if (currentFilter !== "all" && c.category !== currentFilter) continue;
-      var isReal = c.type === "real_case";
+      var badgeClass = c.type === "real_case" ? " real" : (c.type === "community_case" ? " community" : "");
+      var badgeText = c.type === "real_case" ? t("badgeReal") : (c.type === "community_case" ? t("badgeCommunity") : t("badgeScenario"));
       cHtml +=
         '<article class="card">' +
         '  <div>' +
         '    <div class="case-tag-row">' +
-        '      <span class="case-type-badge' + (isReal ? " real" : "") + '">' + escapeHtml(isReal ? t("badgeReal") : t("badgeScenario")) + '</span>' +
+        '      <span class="case-type-badge' + badgeClass + '">' + escapeHtml(badgeText) + '</span>' +
         '      <span class="case-region-badge">' + escapeHtml(trObj(c.region)) + '</span>' +
         '    </div>' +
         '    <h3>' + escapeHtml(trObj(c.title)) + '</h3>' +
@@ -630,8 +719,25 @@
     }
     bodyHtml += "</ol>";
 
+    var gPhrases = phrasesMap[guide.id] || [];
+    if (gPhrases.length) {
+      bodyHtml += '<div class="phrases-box"><div class="phrases-box-title">' + escapeHtml(t("phrasesTitle")) + '</div><div class="phrase-list">';
+      for (var p = 0; p < gPhrases.length; p++) {
+        var trText = currentLang === "es" ? gPhrases[p].ua : (gPhrases[p][currentLang] || gPhrases[p].ua);
+        bodyHtml +=
+          '<div class="phrase-item">' +
+          '  <div>' +
+          '    <div class="phrase-es">' + escapeHtml(gPhrases[p].es) + '</div>' +
+          (currentLang !== "es" ? '    <div class="phrase-tr">' + escapeHtml(trText) + '</div>' : '') +
+          '  </div>' +
+          '  <button type="button" class="btn btn-secondary phrase-copy-btn" data-copy-phrase="' + escapeHtml(gPhrases[p].es) + '">' + escapeHtml(t("phraseCopyBtn")) + '</button>' +
+          '</div>';
+      }
+      bodyHtml += '</div></div>';
+    }
+
     if (guide.officialLinks && guide.officialLinks.length) {
-      bodyHtml += '<div style="font-size:14px; font-weight:700; margin-top:14px;">' + escapeHtml(t("officialLinksTitle")) + '</div><div class="modal-links">';
+      bodyHtml += '<div style="font-size:14px; font-weight:700; margin-top:16px;">' + escapeHtml(t("officialLinksTitle")) + '</div><div class="modal-links">';
       for (var l = 0; l < guide.officialLinks.length; l++) {
         bodyHtml +=
           '<a class="official-link" href="' + escapeHtml(guide.officialLinks[l].url) + '" target="_blank" rel="noopener noreferrer">' +
@@ -739,6 +845,28 @@
     renderAll();
   }
 
+  var searchEl = document.getElementById("search-input");
+  if (searchEl) {
+    searchEl.addEventListener("input", function (e) {
+      currentQuery = e.target.value.trim();
+      var clearBtn = document.getElementById("search-clear");
+      if (clearBtn) clearBtn.style.display = currentQuery ? "inline-flex" : "none";
+      renderGuides();
+      renderTemplates();
+    });
+  }
+
+  var clearBtnEl = document.getElementById("search-clear");
+  if (clearBtnEl) {
+    clearBtnEl.addEventListener("click", function () {
+      currentQuery = "";
+      if (searchEl) searchEl.value = "";
+      clearBtnEl.style.display = "none";
+      renderGuides();
+      renderTemplates();
+    });
+  }
+
   document.addEventListener("click", function (e) {
     var target = e.target;
 
@@ -748,9 +876,25 @@
       return;
     }
 
+    var resetBtn = target.closest("[data-reset-search]");
+    if (resetBtn) {
+      currentQuery = "";
+      if (searchEl) searchEl.value = "";
+      if (clearBtnEl) clearBtnEl.style.display = "none";
+      renderGuides();
+      renderTemplates();
+      return;
+    }
+
     var guideBtn = target.closest("[data-open-guide]");
     if (guideBtn) {
       openModalForGuide(guideBtn.getAttribute("data-open-guide"), true);
+      return;
+    }
+
+    var phraseBtn = target.closest("[data-copy-phrase]");
+    if (phraseBtn) {
+      copyText(phraseBtn.getAttribute("data-copy-phrase"));
       return;
     }
 

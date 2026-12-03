@@ -1,3 +1,9 @@
+/* ============================================================
+   ГІД ІСПАНІЯ — data/cases.js (оновлення 2026-12-03)
+   Додано: реальний задокументований маршрут переходу за
+   SEM 2/2026 (Mercurio + recurso, цикл ~1 місяць) та сценарій
+   «прибули у 2022 — готуй EX-11 навесні 2027».
+   ============================================================ */
 window.CASES_DATA = [
   {
     id: "case-bank-tie",
@@ -19,8 +25,8 @@ window.CASES_DATA = [
       es: "La tarjeta física muestra una fecha pasada y el gestor bancario o de RRHH exige una renovación física."
     },
     solution: {
-      ua: "Друкувати нову картку не потрібно. Підготуйте паперовий або електронний витяг із наказу Orden INT/96/2026 (BOE-A-2026-3712) і шаблон ввічливого пояснення іспанською.",
-      ru: "Менять карту не требуется. Подготовьте распечатку или ссылку на приказ Orden INT/96/2026 (BOE-A-2026-3712) и шаблон вежливого пояснения на испанском.",
+      ua: "Міняти картку не потрібно. Підготуйте роздруківку наказу Orden INT/96/2026 (BOE-A-2026-3712) і шаблон ввічливого пояснення іспанською.",
+      ru: "Менять карту не требуется. Подготовьте распечатку приказа Orden INT/96/2026 (BOE-A-2026-3712) и шаблон вежливого объяснения на испанском.",
       es: "No hay que renovar el plástico. Se presenta el enlace o copia de la Orden INT/96/2026 (BOE-A-2026-3712) junto con la nota explicativa."
     },
     result: {
@@ -29,6 +35,68 @@ window.CASES_DATA = [
       es: "La entidad verifica el BOE y acepta la tarjeta prorrogada sin trámites adicionales en comisaría."
     },
     linkedGuideId: "guide-tie-2026"
+  },
+  {
+    id: "case-mercurio-month",
+    type: "community_case",
+    category: "vnj",
+    region: {
+      ua: "Вся Іспанія",
+      ru: "Вся Испания",
+      es: "Toda España"
+    },
+    title: {
+      ua: "Перехід на ВНЖ за місяць: подача через Mercurio, помилкова відмова і виправна апеляція",
+      ru: "Переход на ВНЖ за месяц: подача через Mercurio, ошибочный отказ и удачная апелляция",
+      es: "Cambio de estatus en un mes: Mercurio, inadmisión errónea y recurso exitoso"
+    },
+    situation: {
+      ua: "Людина з тимчасовим захистом подала заяву на перехід на робочий ВНЖ (EX-26, маршрут autónomo) онлайн через Mercurio у липні 2026 року — і отримала відмову у прийнятті: офіс помилково застосував строк «поновлення» (art. 80.1) і вирішив, що заява подана «завчасно».",
+      ru: "Человек с временной защитой подал заявление на переход на рабочий ВНЖ (EX-26, маршрут autónomo) онлайн через Mercurio в июле 2026 — и получил отказ в принятии: офис ошибочно применил срок «продления» (art. 80.1) и счёл заявление «преждевременным».",
+      es: "Una persona con protección temporal presentó el EX-26 (vía autónomo) por Mercurio en julio de 2026 y recibió una inadmisión: la oficina aplicó erróneamente el plazo de renovación (art. 80.1)."
+    },
+    solution: {
+      ua: "Було подано адміністративну апеляцію (recurso potestativo de reposición) з посиланнями на ст. 191.3, DA 19 RD 1155/2024 та Інструкцію SEM 2/2026. Офіс переглянув рішення, скасував відмову і повернув справу на розгляд.",
+      ru: "Была подана административная апелляция (recurso potestativo de reposición) со ссылками на ст. 191.3, DA 19 RD 1155/2024 и Инструкцию SEM 2/2026. Офис пересмотрел решение, отменил отказ и вернул дело в рассмотрение.",
+      es: "Se presentó recurso potestativo de reposición citando el art. 191.3, la DA 19 del RD 1155/2024 y la Instrucción SEM 2/2026; la oficina anuló la inadmisión."
+    },
+    result: {
+      ua: "Резиденцію схвалено одразу на 4 роки (cuenta ajena y propia), потім онлайн оформлено renuncia і здано відбитки для нової TIE (EX-17 «tarjeta inicial», мито 16,08 €). Весь цикл — від подачі до карти на руках — близько 7 тижнів. Головний висновок: офіси ще вчаться новим правилам — помилкова відмова не є кінцем справи.",
+      ru: "Резиденцию одобрено сразу на 4 года (cuenta ajena y propia), затем онлайн оформлен renuncia и сданы отпечатки для новой TIE (EX-17 «tarjeta inicial», пошлина 16,08 €). Весь цикл — от подачи до карты на руках — около 7 недель. Главный вывод: офисы ещё учатся новым правилам — ошибочный отказ не конец дела.",
+      es: "Residencia concedida por 4 años (cuenta ajena y propia), renuncia online y nueva TIE (EX-17 «tarjeta inicial», tasa 16,08 €). Ciclo completo: unas 7 semanas. Conclusión: las oficinas aún aprenden las reglas nuevas; una inadmisión errónea no es el final."
+    },
+    linkedGuideId: "guide-sem-2026"
+  },
+  {
+    id: "case-five-years-2027",
+    type: "scenario",
+    category: "vnj",
+    region: {
+      ua: "Вся Іспанія",
+      ru: "Вся Испания",
+      es: "Toda España"
+    },
+    title: {
+      ua: "Прибули у 2022-му: навесні 2027 набігають 5 років для постійного резидента",
+      ru: "Приехали в 2022-м: весной 2027 наступает 5 лет для постоянного резидента",
+      es: "Llegada en 2022: en 2027 se cumplen los 5 años de residencia"
+    },
+    situation: {
+      ua: "Родина отримала тимчасовий захист у квітні 2022 року. У квітні 2027 року їм виповнюється 5 років легального проживання, але в чатах панікують: «захист закінчиться, усі зміняться, стаж зникне».",
+      ru: "Семья получила временную защиту в апреле 2022 года. В апреле 2027 им исполняется 5 лет легального проживания, но в чатах паникуют: «защита закончится, всех переведут, стаж исчезнет».",
+      es: "Familia con protección temporal desde abril de 2022: en abril de 2027 cumplen 5 años de residencia legal, pero los chats siembran pánico sobre la pérdida del tiempo acumulado."
+    },
+    solution: {
+      ua: "Стаж не зникає: за Інструкцією SEM 2/2026 роки під захистом зараховуються повністю. За 4–6 місяців до дати збираємо: empadronamiento histórico, vida laboral, контракти, свіжу довідку про несудимість з України (апостиль + присяжний переклад — робимо останньою, бо діє 3 місяці) і подаємо EX-11 (мито 790-052, епіграф 2.6).",
+      ru: "Стаж не исчезает: по Инструкции SEM 2/2026 годы под защитой засчитываются полностью. За 4–6 месяцев до даты собираем: empadronamiento histórico, vida laboral, контракты, свежую справку о несудимости из Украины (апостиль + присяжный перевод — делаем последней, т.к. действует 3 месяца) и подаём EX-11 (пошлина 790-052, эпиграф 2.6).",
+      es: "El tiempo computa íntegramente (Instrucción SEM 2/2026). Con 4–6 meses de margen se reúnen: empadronamiento histórico, vida laboral, contratos y certificado penal ucraniano reciente (apostilla + traducción jurada, al final); después, EX-11 (tasa 790-052, epígrafe 2.6)."
+    },
+    result: {
+      ua: "Спокійна подача на Larga Duración без поспіху і біганини за свіжими довідками. Після надання — нова картка TIE (21,87 €) з правом жити і працювати без строку.",
+      ru: "Спокойная подача на Larga Duración без спешки и беготни за свежими справками. После одобрения — новая карта TIE (21,87 €) с правом жить и работать без срока.",
+      es: "Presentación serena de la Larga Duración sin prisas; tras la concesión, nueva TIE (21,87 €) con derecho a residir y trabajar sin límite temporal."
+    },
+    linkedGuideId: "guide-larga-duracion"
   },
   {
     id: "case-sescam-clm",

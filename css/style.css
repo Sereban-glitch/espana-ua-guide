@@ -898,6 +898,121 @@ h3 {
   gap: 8px;
 }
 
+/* Search bar */
+.search-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 22px;
+  max-width: 560px;
+}
+
+.search-input {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--fg);
+  font-size: 16px;
+}
+
+.search-input::placeholder {
+  color: var(--text-secondary);
+}
+
+.search-empty {
+  padding: 24px;
+  background: var(--surface);
+  border-radius: var(--radius-md);
+  box-shadow: var(--elev-ring);
+  color: var(--text-secondary);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.card-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.card-meta-row .card-badge {
+  margin-bottom: 0;
+}
+
+.verified-date {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.case-type-badge.community {
+  background: #e2f6d5;
+  color: var(--accent-on);
+  box-shadow: var(--elev-ring);
+}
+
+/* Phrases inside modal */
+.phrases-box {
+  margin-top: 20px;
+  padding: 18px;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  box-shadow: var(--elev-ring);
+}
+
+.phrases-box-title {
+  font-size: 15px;
+  font-weight: 800;
+  margin-bottom: 12px;
+  color: var(--fg);
+}
+
+.phrase-list {
+  display: grid;
+  gap: 10px;
+}
+
+.phrase-item {
+  background: var(--bg);
+  border-radius: 12px;
+  padding: 12px 14px;
+  box-shadow: var(--elev-ring);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.phrase-es {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--fg);
+  line-height: 1.4;
+}
+
+.phrase-tr {
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.phrase-copy-btn {
+  flex-shrink: 0;
+  min-height: 36px;
+  padding: 6px 12px;
+  font-size: 13px;
+}
+
 /* Toast */
 .toast {
   position: fixed;

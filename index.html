@@ -87,8 +87,12 @@
     <section class="section" id="guides-section">
       <div class="container">
         <div class="section-header">
-          <h2 data-i18n="guidesTitle">Покрокові гайди (6 головних тем)</h2>
-          <p class="section-sub" data-i18n="guidesSub">Натисніть на картку, щоб відкрити покрокову інструкцію, офіційні посилання або поділитися в чаті.</p>
+          <h2 id="guides-title" data-i18n="guidesTitle">Покрокові гайди (9 головних тем)</h2>
+          <p class="section-sub" data-i18n="guidesSub">Натисніть на картку, щоб відкрити покрокову інструкцію, фрази іспанською, офіційні посилання або поділитися в чаті.</p>
+        </div>
+        <div class="search-bar">
+          <input type="search" id="search-input" class="search-input" placeholder="Пошук по гайдах і шаблонах: TIE, DGT, SESCAM, банк..." aria-label="Пошук" />
+          <button type="button" id="search-clear" class="btn btn-secondary btn-sm" style="display:none;" data-i18n="searchClear">Скинути</button>
         </div>
         <div class="guides-grid" id="guides-grid"></div>
       </div>
@@ -198,6 +202,7 @@
 
   <script src="data/config.js"></script>
   <script src="data/guides.js"></script>
+  <script src="data/phrases.js"></script>
   <script src="data/templates.js"></script>
   <script src="data/cases.js"></script>
   <script src="data/faq.js"></script>
